@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T3V37J7D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מרכבות אליהו</title>
+<meta name="claude:search" content="A digital library reader for the Hebrew sefer Merkavot Eliyahu, essays on the weekly Torah portions and the festivals. Readers browse by book and parasha, read essays with numbered paragraphs, switch between Hebrew, French, English and side-by-side bilingual view, and search the full text. Elegant ivory-and-navy design with gold ornaments and classic serif Hebrew type.">
+<style>
+@font-face{font-family:"Frank Ruhl Libre";src:url(fonts/FRL-Regular.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"Frank Ruhl Libre";src:url(fonts/FRL-Bold.woff2) format("woff2");font-weight:600 700;font-display:swap}
+@font-face{font-family:"Frank Ruhl Libre";src:url(fonts/FRL-Black.woff2) format("woff2");font-weight:800 900;font-display:swap}
+:root{color-scheme:light dark;
+ --bg:light-dark(#f8f4ec,#13151b);
+ --paper:light-dark(#fffdf8,#191b23);
+ --ink:light-dark(#231e17,#ebe5d7);
+ --soft:light-dark(#7a6f60,#9e978a);
+ --line:light-dark(#e6dece,#2b2d36);
+ --band:light-dark(#1a2340,#0f1424);
+ --band-ink:#f3ecdc;
+ --gold:light-dark(#9c7a3c,#d2b06a);
+ --gold-soft:light-dark(rgba(156,122,60,.14),rgba(210,176,106,.14));
+ --accent:var(--gold);
+ --panel:light-dark(#f2ece0,#171920);
+ --hl:light-dark(#f6e7bf,#4a3e1c);
+ --serif:"Frank Ruhl Libre",Georgia,"Times New Roman",serif;
+ --fs:21px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--serif);overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.he,.fr{font-family:var(--serif)}
+::selection{background:var(--hl)}
+.orn{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold);margin:18px auto}
+.orn::before,.orn::after{content:"";height:1px;width:min(90px,18vw);background:linear-gradient(90deg,transparent,currentColor)}
+.orn::after{background:linear-gradient(270deg,transparent,currentColor)}
+.orn i{width:7px;height:7px;transform:rotate(45deg);border:1px solid currentColor;display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:var(--band-ink);position:sticky;top:0;z-index:20;border-bottom:1px solid color-mix(in srgb,var(--gold) 55%,transparent);box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.bar{max-width:1400px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:6px 20px;flex-wrap:wrap}
+.brand{background:none;border:0;padding:0;display:flex;align-items:baseline;gap:12px;margin-inline-end:auto;color:var(--band-ink)}
+.brand b{font:700 25px/1.1 var(--serif);letter-spacing:.01em}
+.brand span{font-size:13px;color:#cdb98a;letter-spacing:.04em}
+.seg{display:flex;gap:2px;margin-inline-end:6px}
+.seg button{border:0;background:none;color:rgba(243,236,220,.72);padding:0 12px;min-height:44px;font-size:15px;position:relative;transition:color .15s}
+.seg button:hover{color:var(--band-ink)}
+.seg button[aria-pressed=true]{color:#fff}
+.seg button[aria-pressed=true]::after{content:"";position:absolute;inset-inline:12px;bottom:8px;height:1px;background:#d2b06a}
+.ic{border:1px solid rgba(210,176,106,.32);background:transparent;color:var(--band-ink);min-width:44px;min-height:38px;border-radius:999px;font-size:14px;padding:0 12px;transition:background .15s,border-color .15s}
+.ic:hover{border-color:rgba(210,176,106,.7)}
+.ic[aria-pressed=true]{background:#d2b06a;border-color:#d2b06a;color:#1a2340}
+@media(max-width:640px){.brand span{display:none}.bar{padding:6px 12px}}
+</style>
+<header>
+  <div class="bar">
+    <button class="brand" id="home" aria-label="ספרייה"><b>מרכבות אליהו</b><span>על התורה והמועדים</span></button>
+    <div class="seg" role="group" aria-label="שפה">
+      <button id="l-he" aria-pressed="true">עברית</button>
+      <button id="l-fr" aria-pressed="false">Français</button>
+      <button id="l-en" aria-pressed="false">English</button>
+    </div>
+    <button class="ic" id="l-bi" aria-pressed="false" aria-label="דו־לשוני / Bilingual" title="דו־לשוני / Bilingual">⇄ דו־לשוני</button>
+    <button class="ic" id="fminus" aria-label="הקטן גופן">א−</button>
+    <button class="ic" id="fplus" aria-label="הגדל גופן">א+</button>
+    <button class="ic" id="sbtn" aria-label="חיפוש">⌕ חיפוש</button>
+  </div>
+</header>
+
+<style>
+#load{max-width:640px;margin:20vh auto;text-align:center;padding:0 16px}
+#load h1{font:700 48px/1.05 var(--serif);margin:0;color:var(--ink)}
+#lmsg{color:var(--soft);font-size:15px;letter-spacing:.02em}
+.prog{height:1px;background:var(--line);overflow:hidden;margin:18px auto 0;max-width:280px}
+.prog i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+</style>
+<div id="load"><h1>מרכבות אליהו</h1><div class="orn"><i></i></div><div id="lmsg">טוען את הספר…</div><div class="prog"><i id="lbar"></i></div></div>
+
+<style>
+#lib{display:none}
+.hero{text-align:center;padding:72px 20px 56px;background:
+  radial-gradient(ellipse at 50% 0%,var(--gold-soft),transparent 60%),var(--bg);border-bottom:1px solid var(--line)}
+.hero .kicker{font-size:13px;letter-spacing:.32em;color:var(--gold);margin:0 auto 18px}
+.hero h1{font:900 clamp(48px,8vw,88px)/1 var(--serif);margin:0;letter-spacing:-.005em}
+.hero p{font-size:clamp(17px,2vw,20px);line-height:1.7;color:var(--soft);margin:0 auto;max-width:46ch}
+.hero .by{font-size:16px;color:var(--ink);margin-top:14px;letter-spacing:.03em}
+.stats{display:flex;justify-content:center;gap:0;flex-wrap:wrap;margin-top:34px}
+.stats div{font-size:13px;color:var(--soft);letter-spacing:.06em;padding:0 28px;border-inline-start:1px solid var(--line)}
+.stats div:first-child{border:0}
+.stats b{display:block;font:500 30px/1.15 var(--serif);color:var(--ink);letter-spacing:0}
+.cont{max-width:1180px;margin:0 auto;padding:44px 20px 90px}
+.front{display:flex;gap:10px;flex-wrap:wrap;margin:0 auto 52px;align-items:center;justify-content:center}
+.front span{color:var(--gold);font-size:14px;letter-spacing:.12em;margin-inline-end:6px}
+.chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:0 18px;min-height:42px;font-size:16px;transition:border-color .15s,color .15s}
+.chip:hover{border-color:var(--gold);color:var(--gold)}
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:28px}
+.part{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:26px 26px 18px;box-shadow:0 1px 2px rgba(60,40,10,.04)}
+.part h2{font:700 27px/1.15 var(--serif);margin:0 0 4px;text-align:center}
+.part h2::after{content:"";display:block;width:36px;height:1px;background:var(--gold);margin:14px auto 10px}
+.part ul{list-style:none;margin:0;padding:0}
+.part li button{width:100%;display:flex;align-items:baseline;gap:10px;background:none;border:0;padding:0 2px;min-height:42px;text-align:start;font:400 18px var(--serif);transition:color .15s}
+.part li button>span:first-child{white-space:nowrap}
+.part li button::after{content:"";order:1;flex:1;border-bottom:1px dotted var(--line);transform:translateY(-4px)}
+.part li small{order:2;font-size:13px;color:var(--soft);font-variant-numeric:oldstyle-nums}
+.part li button:hover{color:var(--gold)}
+.frb{font-size:10px;letter-spacing:.08em;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 50%,transparent);border-radius:2px;padding:0 4px;margin-inline-start:8px;vertical-align:2px}
+</style>
+<main id="lib">
+  <section class="hero">
+    <p class="kicker">ספר</p>
+    <h1>מרכבות אליהו</h1>
+    <div class="orn"><i></i></div>
+    <p>דרשות ומאמרים בפרשיות התורה ובמועדי השנה, מיוסדים על דברי חז״ל והמפרשים</p>
+    <p class="by">מאת הרב אליהו יצחק אילוז</p>
+    <div class="stats" id="stats"></div>
+  </section>
+  <div class="cont">
+    <div class="front" id="front"><span>פתח דבר</span></div>
+    <div class="parts" id="parts"></div>
+  </div>
+</main>
+
+<style>
+#reader{display:none;max-width:1400px;margin:0 auto;grid-template-columns:290px minmax(0,1fr);gap:0}
+nav.toc{border-inline-start:1px solid var(--line);position:sticky;top:57px;height:calc(100vh - 57px);overflow:auto;padding:20px 16px 48px;background:var(--panel);scrollbar-width:thin}
+.toc h3{font:700 13px/1 var(--serif);letter-spacing:.14em;margin:22px 8px 8px;color:var(--gold)}
+.toc h3:first-child{margin-top:4px}
+.toc button{display:block;width:100%;text-align:start;background:none;border:0;border-inline-start:2px solid transparent;padding:6px 10px;font:400 16px var(--serif);min-height:36px;transition:color .15s,border-color .15s}
+.toc button.on{border-inline-start-color:var(--gold);color:var(--ink);font-weight:700;background:var(--gold-soft)}
+.toc .es{font-size:14px;color:var(--soft);padding-inline-start:22px;min-height:32px;line-height:1.35}
+.toc .es:hover,.toc button:hover:not(.on){color:var(--gold)}
+article.txt{padding:48px clamp(18px,5vw,72px) 96px;max-width:900px;margin:0 auto;width:100%}
+#reader.wide article.txt{max-width:1180px}
+.crumb{font-size:13px;color:var(--gold);letter-spacing:.14em;margin-bottom:12px;text-align:center}
+.txt h1{font:900 clamp(38px,5.5vw,56px)/1.05 var(--serif);margin:0;text-align:center}
+.txt h1 .fr{display:block;font:italic 400 22px var(--serif);color:var(--soft);margin-top:10px;letter-spacing:.01em}
+.txt h1::after{content:"✦";display:block;font-size:14px;color:var(--gold);margin:22px 0 8px;letter-spacing:0;font-style:normal}
+.txt h2{font:700 calc(var(--fs) + 9px)/1.25 var(--serif);margin:64px 0 22px;text-align:center;scroll-margin-top:90px}
+.txt h1+h2{margin-top:18px}.txt h1+h2::before{display:none}.txt h2::before{content:"";display:block;width:60px;height:1px;background:var(--gold);margin:0 auto 26px}
+.txt h2 .fr{display:block;font:italic 400 calc(var(--fs) - 1px) var(--serif);color:var(--soft);margin-top:6px}
+.row{display:grid;grid-template-columns:30px minmax(0,1fr);gap:14px;padding:5px 6px;border-radius:3px;scroll-margin-top:100px;transition:background .3s}
+.row.bi{grid-template-columns:30px minmax(0,1fr) minmax(0,1fr);gap:32px}
+.row.bi .fr{border-inline-start:1px solid var(--line);padding-inline-start:28px}
+.row:target,.row.flash{background:var(--hl)}
+.n{font:400 13px var(--serif);color:var(--gold);text-align:center;padding-top:.55em;font-variant-numeric:oldstyle-nums;opacity:.9}
+.row .he{font-size:var(--fs);line-height:1.85;text-align:justify;hyphens:auto}
+.row .fr{direction:ltr;text-align:justify;font-size:calc(var(--fs) - 2px);line-height:1.72;hyphens:auto}
+.row+.row:not(.sub) .he,.row+.row:not(.sub) .fr{margin-top:2px}
+.row.sub{margin-top:30px}
+.row.sub .n{display:none}
+.row.sub .he,.row.sub .fr{font-weight:700;text-align:center;grid-column:1/-1;letter-spacing:.01em}
+.row.sub.bi{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.row.sub.bi .he,.row.sub.bi .fr{grid-column:auto;border:0;padding:0;align-self:end}
+.row.sub .he{font-size:calc(var(--fs) + 2px);color:var(--ink)}
+.row.sub .fr{font-style:italic;font-weight:600}
+.row b{font-weight:700}
+sup.fn{color:var(--gold);font:600 12px var(--serif);cursor:pointer;padding:0 2px}
+.notes{font-size:15px;line-height:1.6;color:var(--soft);border-top:1px solid var(--line);margin-top:22px;padding-top:12px;max-width:640px}
+.notes p{margin:6px 0}
+.miss{background:var(--paper);border:1px solid var(--line);border-inline-start:2px solid var(--gold);padding:14px 18px;margin:24px auto;font:italic 16px/1.55 var(--serif);direction:ltr;text-align:left;border-radius:3px;max-width:640px;color:var(--soft)}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:72px;padding-top:28px;border-top:1px solid var(--line);flex-wrap:wrap}
+.pn button{border:0;background:none;padding:8px 0;min-height:48px;font:400 18px var(--serif);color:var(--soft);transition:color .15s}
+.pn button:hover{color:var(--gold)}
+.tg{display:none;margin:0 auto 18px;border:1px solid var(--line);background:var(--paper);border-radius:999px;min-height:42px;padding:0 18px;font-size:15px}
+@media(max-width:900px){#reader{grid-template-columns:minmax(0,1fr)}nav.toc{display:none;position:static;height:auto;border:0;border-bottom:1px solid var(--line)}nav.toc.open{display:block}.tg{display:block}article.txt{padding-top:28px}.row.bi{grid-template-columns:26px minmax(0,1fr);gap:10px}.row.bi .fr{grid-column:2;border:0;padding:0;border-top:1px dotted var(--line);padding-top:6px}.row.sub.bi{grid-template-columns:minmax(0,1fr)}.row.sub.bi .fr{grid-column:1;border:0}}
+</style>
+<div id="reader">
+  <nav class="toc" id="toc" aria-label="תוכן"></nav>
+  <article class="txt" id="txt"></article>
+</div>
+
+<style>
+#search{display:none;position:fixed;inset:0;z-index:40;background:rgba(15,18,32,.5);backdrop-filter:blur(3px);padding:9vh 16px}
+.sbox{max-width:760px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:6px;overflow:hidden;box-shadow:0 24px 70px rgba(10,10,30,.35);display:flex;flex-direction:column;max-height:80vh}
+.sbox .top{display:flex;gap:8px;padding:14px;border-bottom:1px solid var(--line)}
+.sbox input{flex:1;font:19px var(--serif);padding:10px 4px;border:0;border-bottom:1px solid var(--gold);background:transparent;color:var(--ink);outline:none}
+.sbox .close{border:0;background:none;color:var(--soft);min-width:44px;font-size:18px}
+#sres{overflow:auto;padding:4px 14px 14px}
+#sres .meta{font-size:13px;color:var(--soft);letter-spacing:.06em;padding:10px 2px}
+#sres button{display:block;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 6px}
+#sres button:hover{background:var(--gold-soft)}
+#sres .w{font-size:13px;color:var(--gold);letter-spacing:.03em}
+#sres .s{font:17px/1.65 var(--serif)}
+#sres mark{background:var(--hl);color:inherit;border-radius:2px}
+</style>
+<div id="search" role="dialog" aria-label="חיפוש">
+  <div class="sbox">
+    <div class="top"><input id="q" type="search" placeholder="חיפוש בכל הספר… / Rechercher… / Search…" autocomplete="off"><button class="close" id="sclose" aria-label="סגור">✕</button></div>
+    <div id="sres"></div>
+  </div>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {get(k,d){try{const v=localStorage.getItem('me_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('me_'+k,JSON.stringify(v))}catch(e){}}};
+const empty=()=>({essays:{},parts:{},parashot:{}});
+const TR={fr:empty(),en:empty()};
+let B, FR=TR.fr, tl=store.get('tl','fr'), mode=store.get('mode','he'), lang, fs=store.get('fs',21);
+if(!TR[tl]) tl='fr'; if(!['he','tr','bi'].includes(mode)) mode='he';
+const MISS={fr:['La traduction française de cette section est en préparation. Le texte hébreu est affiché ci-dessous.','La traduction française de cette section est en préparation.'],
+            en:['The English translation of this section is in preparation. The Hebrew text is shown below.','The English translation of this section is in preparation.']};
+function syncLang(){FR=TR[tl]; lang = mode==='he'?'he':mode==='bi'?'bi':'fr';
+  $('l-he').setAttribute('aria-pressed',mode==='he'); $('l-fr').setAttribute('aria-pressed',mode!=='he'&&tl==='fr'); $('l-en').setAttribute('aria-pressed',mode!=='he'&&tl==='en'); $('l-bi').setAttribute('aria-pressed',mode==='bi');}
+const flat = []; // parashot in reading order: {pi,ri,title,partTitle,essays:[{eid,...}]}
+const essayIndex = [];
+
+async function getJSON(url, onProg){
+  const r = await fetch(url); const rd = r.body.getReader(); const chunks=[]; let got=0;
+  for(;;){const {done,value}=await rd.read(); if(done)break; chunks.push(value); got+=value.length; onProg&&onProg(got);}
+  return JSON.parse(await new Blob(chunks).text());
+}
+
+function setLang(k){
+  if(k==='he') mode='he';
+  else if(k==='bi') mode = mode==='bi'?'tr':'bi';
+  else { tl=k; if(mode==='he') mode='tr'; }
+  store.set('tl',tl); store.set('mode',mode); syncLang(); SI=null; renderLib(); route();
+}
+function setFs(v){fs=Math.max(15,Math.min(32,v));store.set('fs',fs);document.documentElement.style.setProperty('--fs',fs+'px')}
+
+function buildIndex(){
+  let eid=0;
+  B.parts.forEach((pt,pi)=>pt.parashot.forEach((pa,ri)=>{
+    const f={pi,ri,title:pa.title,partTitle:pt.title,essays:[]};
+    pa.essays.forEach((e,xi)=>{const it={eid,pi,ri,xi,e};f.essays.push(it);essayIndex.push(it);eid++});
+    flat.push(f);
+  }));
+}
+
+function renderLib(){
+  $('stats').innerHTML = [[B.parts.length-1,'חומשים'],[flat.length,'פרשיות וחגים'],[essayIndex.length,'מאמרים']].map(([n,l])=>`<div><b>${n}</b>${l}</div>`).join('');
+  $('front').innerHTML = '<span>פתח דבר</span>' + B.front.map((s,k)=>`<button class="chip" data-f="${k}">${esc(s.title)}</button>`).join('');
+  $('parts').innerHTML = B.parts.map((pt,pi)=>`<div class="part"><h2>${esc(pt.title)}</h2><ul>${
+    pt.parashot.map((pa,ri)=>{const hasFr=pa.essays.some((_,xi)=>FR.essays[`${pi}/${ri}/${xi}`]);const badge=tl.toUpperCase();
+      return `<li><button data-p="${pi}-${ri}"><span>${esc(pa.title)}${hasFr?`<span class="frb">${badge}</span>`:''}</span><small>${pa.essays.length} מאמרים</small></button></li>`}).join('')
+  }</ul></div>`).join('');
+}
+
+function paraHTML(b, notesOut){
+  const notes=b.notes||[];
+  return b.html.replace(/<fn>(\d+)<\/fn>/g,(m,n)=>{const t=notes[n-1];if(!t)return'';notesOut.push(t);return `<sup class="fn" title="${esc(t)}">${notesOut.length}</sup>`});
+}
+
+function rowsHTML(blocks, frBlocks, prefix, frNotes){
+  let n=0; const notes=[], fnotes=[];
+  const frFn=(t,i)=>t.replace(/<fn>(\d+)<\/fn>/g,(m,k)=>{const x=frNotes&&frNotes[i]&&frNotes[i][k-1];if(!x)return'';fnotes.push(x);return `<sup class="fn" title="${esc(x)}">${fnotes.length}</sup>`});
+  const out = blocks.map((b,i)=>{
+    const sub = b.t!=='p';
+    const num = sub?'':++n;
+    const he = `<div class="he">${sub?b.html:paraHTML(b,notes)}</div>`;
+    const fr = frBlocks && frBlocks[i]!=null ? `<div class="fr" lang="${tl}" dir="ltr">${frFn(frBlocks[i],i)}</div>` : '';
+    let inner, cls='row'+(sub?' sub':'');
+    if(lang==='he'||!fr) inner=he;
+    else if(lang==='fr') inner=fr;
+    else {inner=he+fr; cls+=' bi';}
+    return `<div class="${cls}" id="${prefix}-${i}"><div class="n">${num}</div>${inner}</div>`;
+  }).join('');
+  const heN = notes.length?`<div class="notes">${notes.map((t,i)=>`<p>${i+1}. ${esc(t)}</p>`).join('')}</div>`:'';
+  const frN = fnotes.length?`<div class="notes" lang="${tl}" dir="ltr">${fnotes.map((t,i)=>`<p>${i+1}. ${esc(t)}</p>`).join('')}</div>`:'';
+  if(!frBlocks||lang==='he') return out+heN;
+  if(lang==='fr') return out+(frN||heN);
+  return out+heN+frN;
+}
+
+function tocHTML(cur){
+  let h=`<h3>פתח דבר</h3>`+B.front.map((s,k)=>`<button data-f="${k}" class="${cur==='f'+k?'on':''}">${esc(s.title)}</button>`).join('');
+  B.parts.forEach((pt,pi)=>{
+    h+=`<h3>${esc(pt.title)}</h3>`;
+    pt.parashot.forEach((pa,ri)=>{
+      const on = cur===`p${pi}-${ri}`;
+      h+=`<button data-p="${pi}-${ri}" class="${on?'on':''}">${esc(pa.title)}</button>`;
+      if(on) flat.find(f=>f.pi===pi&&f.ri===ri).essays.forEach(x=>{h+=`<button class="es" data-e="${x.eid}">${esc(x.e.title)}</button>`});
+    });
+  });
+  return h;
+}
+
+function showReader(html, cur){
+  $('lib').style.display='none'; $('load').style.display='none'; $('reader').style.display='grid'; $('reader').classList.toggle('wide',lang==='bi');
+  $('toc').innerHTML=tocHTML(cur); $('txt').innerHTML=html;
+  const on=$('toc').querySelector('.on'); if(on) on.scrollIntoView({block:'center'});
+}
+
+function renderParasha(pi,ri,eid,para){
+  const idx=flat.findIndex(f=>f.pi===pi&&f.ri===ri); const f=flat[idx]; if(!f) return showLib();
+  const ptFr=FR.parts[pi], paFr=FR.parashot[`${pi}/${ri}`];
+  const anyFr=f.essays.some(x=>FR.essays[`${pi}/${ri}/${x.xi}`]);
+  let h=`<button class="tg" id="tgb">☰ תוכן העניינים</button><div class="crumb">${esc(f.partTitle)}${ptFr&&lang!=='he'?' · '+esc(ptFr):''}</div><h1>${esc(f.title)}${paFr&&lang!=='he'?`<span class="fr" lang="${tl}" dir="ltr">${esc(paFr)}</span>`:''}</h1>`;
+  if(lang!=='he'&&!anyFr) h+=`<div class="miss" lang="${tl}">${MISS[tl][0]}</div>`;
+  f.essays.forEach(x=>{
+    const fe=FR.essays[`${pi}/${ri}/${x.xi}`];
+    h+=`<h2 id="e${x.eid}">${esc(x.e.title)}${fe&&lang!=='he'?`<span class="fr" lang="${tl}" dir="ltr">${esc(fe.title)}</span>`:''}</h2>`;
+    h+=rowsHTML(x.e.blocks, fe&&fe.blocks, 'e'+x.eid, fe&&fe.notes);
+  });
+  const prev=flat[idx-1], next=flat[idx+1];
+  h+=`<div class="pn"><span>${prev?`<button data-p="${prev.pi}-${prev.ri}">→ ${esc(prev.title)}</button>`:''}</span><span>${next?`<button data-p="${next.pi}-${next.ri}">${esc(next.title)} ←</button>`:''}</span></div>`;
+  showReader(h,`p${pi}-${ri}`);
+  const tgt = para!=null ? $(`e${eid}-${para}`) : eid!=null ? $('e'+eid) : null;
+  if(tgt){tgt.scrollIntoView({block:para!=null?'center':'start'}); if(para!=null){tgt.classList.add('flash');setTimeout(()=>tgt.classList.remove('flash'),2500)}}
+  else window.scrollTo(0,0);
+}
+
+function renderFront(k){
+  const s=B.front[k]; if(!s) return showLib();
+  const t=s.tr&&s.tr[tl];
+  let h=`<button class="tg" id="tgb">☰ תוכן העניינים</button><div class="crumb">פתח דבר</div><h1>${esc(s.title)}${t&&lang!=='he'?`<span class="fr" lang="${tl}" dir="ltr">${esc(t.title)}</span>`:''}</h1>`+rowsHTML(s.blocks,t&&t.blocks,'f'+k);
+  if(lang!=='he'&&!t) h=`<div class="miss" lang="${tl}">${MISS[tl][1]}</div>`+h;
+  showReader(h,'f'+k); window.scrollTo(0,0);
+}
+
+function showLib(){ $('reader').style.display='none'; $('load').style.display='none'; $('lib').style.display='block'; }
+
+function route(){
+  if(!B) return;
+  const h=location.hash.slice(1);
+  let m;
+  if((m=h.match(/^p(\d+)-(\d+)$/))) renderParasha(+m[1],+m[2]);
+  else if((m=h.match(/^e(\d+)(?:-(\d+))?$/))){const x=essayIndex[+m[1]]; x?renderParasha(x.pi,x.ri,x.eid,m[2]!=null?+m[2]:null):showLib();}
+  else if((m=h.match(/^f(\d+)$/))) renderFront(+m[1]);
+  else showLib();
+}
+function go(hash){ if(location.hash==='#'+hash) route(); else location.hash=hash; }
+
+// ---------- search ----------
+const strip = s => s.replace(/<[^>]+>/g,'').replace(/[\u0591-\u05C7]/g,'').replace(/[״"׳']/g,'');
+let SI=null;
+function buildSI(){
+  SI=[];
+  essayIndex.forEach(x=>x.e.blocks.forEach((b,i)=>SI.push({eid:x.eid,i,t:strip(b.html),raw:b.html.replace(/<[^>]+>/g,''),where:`${flat.find(f=>f.pi===x.pi&&f.ri===x.ri).title} · ${x.e.title}`})));
+  for(const [k,fe] of Object.entries(FR.essays)){const [pi,ri,xi]=k.split('/').map(Number);const x=essayIndex.find(y=>y.pi===pi&&y.ri===ri&&y.xi===xi);if(!x)continue;
+    fe.blocks.forEach((t,i)=>{const raw=t.replace(/<[^>]+>/g,'');SI.push({eid:x.eid,i,t:raw.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),raw,where:tl.toUpperCase()+' · '+fe.title,fr:1})});}
+}
+function doSearch(){
+  const qv=$('q').value.trim(); const out=$('sres');
+  if(qv.length<2){out.innerHTML='<div class="meta">הקלידו לפחות שתי אותיות · Tapez au moins deux lettres · Type at least two letters</div>';return}
+  if(!SI) buildSI();
+  const qh=strip(qv), qf=qv.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const hits=[];
+  for(const r of SI){const q=r.fr?qf:qh;const p=r.t.indexOf(q);if(p>=0){hits.push([r,p,q.length]);if(hits.length>=200)break}}
+  out.innerHTML=`<div class="meta">${hits.length>=200?'200+':hits.length} תוצאות</div>`+hits.map(([r,p,l])=>{
+    const a=Math.max(0,p-60), s=r.t.slice(a,p+l+90);
+    const pre=esc(r.t.slice(a,p)), mid=esc(r.t.slice(p,p+l)), post=esc(r.t.slice(p+l,p+l+90));
+    return `<button data-e="${r.eid}" data-i="${r.i}" ${r.fr?'dir="ltr" style="text-align:left"':''}><div class="w">${esc(r.where)}</div><div class="s ${r.fr?'fr':''}">${a?'…':''}${pre}<mark>${mid}</mark>${post}…</div></button>`}).join('');
+}
+let st; $('q').addEventListener('input',()=>{clearTimeout(st);st=setTimeout(doSearch,180)});
+$('sbtn').addEventListener('click',()=>{$('search').style.display='block';$('q').focus();doSearch()});
+$('sclose').addEventListener('click',()=>$('search').style.display='none');
+$('search').addEventListener('click',e=>{if(e.target.id==='search')$('search').style.display='none';const b=e.target.closest('button[data-e]');if(b){$('search').style.display='none';go(`e${b.dataset.e}-${b.dataset.i}`)}});
+addEventListener('keydown',e=>{if(e.key==='Escape')$('search').style.display='none';if(e.key==='/'&&document.activeElement.tagName!=='INPUT'){e.preventDefault();$('sbtn').click()}});
+
+// ---------- events ----------
+document.addEventListener('click',e=>{
+  if(e.target.closest('#search'))return;
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.id==='tgb'){$('toc').classList.toggle('open');return}
+  if(b.dataset.p){go('p'+b.dataset.p);return}
+  if(b.dataset.e){go('e'+b.dataset.e);return}
+  if(b.dataset.f){go('f'+b.dataset.f);return}
+});
+$('home').addEventListener('click',()=>{history.pushState('', '', location.pathname+location.search);showLib();window.scrollTo(0,0)});
+for(const k of ['he','bi','fr','en']) $('l-'+k).addEventListener('click',()=>setLang(k));
+$('fminus').addEventListener('click',()=>setFs(fs-1));
+$('fplus').addEventListener('click',()=>setFs(fs+1));
+addEventListener('hashchange',route);
+
+setFs(fs);
+syncLang();
+(async()=>{
+  try{
+    const emb=id=>{const e=document.getElementById(id);return e?JSON.parse(e.textContent):null};
+    const [he,fr,en]=await Promise.all([
+      emb('data-he')||getJSON('he.json',g=>{$('lmsg').textContent=`טוען את הספר… ${(g/1048576).toFixed(1)} MB`;$('lbar').style.width=Math.min(100,g/2931867*100)+'%'}),
+      emb('data-fr')||getJSON('fr.json').catch(()=>null),
+      emb('data-en')||getJSON('en.json').catch(()=>null)
+    ]);
+    B=he; if(fr) Object.assign(TR.fr,fr); if(en) Object.assign(TR.en,en); syncLang();
+    buildIndex(); renderLib(); route();
+  }catch(err){$('lmsg').textContent='שגיאה בטעינת הספר. נסו לרענן את הדף.';}
+})();
+}
+</script>
+</body>
+</html>
